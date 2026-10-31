@@ -587,13 +587,28 @@ following steps. Qt and OpenGL are required only for GUI desktop application.
       @verbatim
         windeployqt 3DForest.exe
       @endverbatim
-    - Copy "c:\Qt\6.8.1\msvc2022_64\bin\Qt6OpenGLWidgets.dll" to 
-      "C:\Users\user\Documents\3d-forest\stage\bin\".
-    - Copy directory "c:\Users\user\AppData\Local\Programs\Python\Python312" to
-      "C:\Users\user\Documents\3d-forest\stage\bin\python".
-      Now there should be "C:\Users\user\Documents\3d-forest\stage\bin\python\python.exe".
-    - "C:\Users\user\Documents\3d-forest\stage" directory can be copied to another PC.
+    - Copy "C:/Qt/6.8.1/msvc2022_64/bin/Qt6OpenGLWidgets.dll" to
+      "C:/Users/user/Documents/3d-forest/stage/bin/".
+    - Copy directory "C:/Users/user/AppData/Local/Programs/Python/Python312" to
+      "C:/Users/user/Documents/3d-forest/stage/bin/python".
+      Now there should be "C:/Users/user/Documents/3d-forest/stage/bin/python/python.exe".
+    - "C:/Users/user/Documents/3d-forest/stage" directory can be copied to another PC.
       You may need to run "vc_redist.x64.exe" which can be found in the distribution bin folder.
+
+@subsection build-windows-visual-studio-3dforestwebserver Build 3D Forest Web Server
+    - Open Command prompt
+      @verbatim
+        > cd 3d-forest
+        > "%ProgramFiles%\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
+        > cmake -S . -B build-msvc-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl -DCMAKE_PREFIX_PATH="C:/Qt/6.8.1/msvc2022_64"
+        > cmake --build build-msvc-release --target format
+        > cmake --build build-msvc-release
+        > cmake --install build-msvc-release --prefix "%CD%\stage"
+        > cd stage\bin\
+        > 3DForestWebServer.exe --add-user john --account-directory accounts
+        > 3DForestWebServer.exe --web-root client --listen-address 127.0.0.1 --port 8080 --allowed-origin http://127.0.0.1:8080
+      @endverbatim
+    - open in web browser http://127.0.0.1:8080
 
 @section add-new-functionality Add New Functionality
 
